@@ -31,7 +31,7 @@ A skill folder can also hold extra files (reference docs, scripts, templates). C
 | Just you, every project | `~/.claude/skills/<skill-name>/SKILL.md` (Windows: `C:\Users\<you>\.claude\skills\<skill-name>\SKILL.md`) |
 | One project, shared with your team via git | `<your-project>/.claude/skills/<skill-name>/SKILL.md` |
 
-For example, to install both skills from this repo for yourself:
+For example, to install every skill from this repo for yourself:
 
 ```bash
 git clone <this-repo-url> claude-skills-starter-kit
@@ -79,7 +79,12 @@ These are in [`skills/`](skills/). Copy them into `~/.claude/skills/` (see above
 | [**spec-auditor**](skills/spec-auditor/SKILL.md) | Grades a spec or design doc against 7 "is this really ready to build?" gates and returns a pass/fail scorecard plus a punch-list of exactly what's missing. It's a pure judge: it never rewrites your spec. | Before you hand a plan to Claude (or a person) to build. Catches the "obviously you'd just…" gaps that turn into rework. |
 | [**planner**](skills/planner/SKILL.md) | Turns a build-ready spec into an ordered build plan: what has to be settled first, then small tasks (≤3 files each) in dependency order, each with a concrete "done = …" check, and which tasks can run in parallel. | Right after the spec-auditor says BUILD-READY. Ask "plan the build for spec/my-feature.md". |
 
-The loop we use: **write a spec → `/spec-auditor` → fix the punch-list → `/spec-auditor` again → `/planner` → build one task at a time.**
+| [**transcribe**](skills/transcribe/SKILL.md) | Paste one or more video links (YouTube, TikTok, Reels, X and ~1000 more sites) and get a full transcript plus a summary, saved as one markdown note per video. Runs **locally and free**: no API keys, no transcription websites. Even handles silent videos by reading the on-screen text. | "transcribe this" + a link. Needs **Python 3.10+**; the first run sets up its own environment and downloads a speech model once (~145 MB). |
+| [**scout**](skills/scout/SKILL.md) | Your personal tech scout. Searches GitHub Trending, Hacker News, Hugging Face and more for new repos and AI tools that match **your** interests, scores each one with a transparent trust rubric, and saves the finds as notes plus a review to-do list. It learns your taste from what you keep or pass. | `/scout` to run it (asks your interests the first time) · `/scout capture <url>` to save a link · `/scout review` to go through the finds. |
+
+**transcribe** and **scout** ship small helper scripts in their folders. Copy the whole folder, not just `SKILL.md`.
+
+The loop we use for planning: **write a spec → `/spec-auditor` → fix the punch-list → `/spec-auditor` again → `/planner` → build one task at a time.**
 
 ---
 
@@ -92,6 +97,7 @@ These aren't ours, so we don't copy them here. Each link goes to the original au
 | Skill | What it does | Source & install |
 |---|---|---|
 | **find-skills** | Ask "is there a skill for X?" and it searches the open skills ecosystem and offers to install one. | [vercel-labs/skills](https://github.com/vercel-labs/skills) · `npx skills add vercel-labs/skills --skill find-skills` · browse everything at [skills.sh](https://skills.sh/) |
+| **last30days** | Research mode: "what are people actually saying about X right now?" It pulls the last 30 days from Reddit, X, YouTube, TikTok, Hacker News, GitHub and the web, then writes a sourced summary. Great alongside **scout**. | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) · `/plugin marketplace add mvanhorn/last30days-skill` then `/plugin install last30days` |
 | **skill-creator** | Helps you write, test and improve your own skills. The best way to learn how skills work. | [anthropics/skills](https://github.com/anthropics/skills) (Anthropic's official examples) · `/plugin marketplace add anthropics/skills` then `/plugin install example-skills@anthropic-agent-skills` |
 
 ### Software-engineering habits: Agent Skills by Addy Osmani
@@ -122,7 +128,6 @@ The ones we lean on most:
 | **graphify** | Turns a codebase (or any folder of docs) into a knowledge graph Claude can query: "what calls this?", "how is this project laid out?". Great for getting oriented in an unfamiliar repo. | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) · `uv tool install graphifyy` then `graphify install` (needs Python) |
 | **impeccable** | Design guidance for frontend work: critique, polish, accessibility and making UI not look AI-generated. | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · `/plugin marketplace add pbakaus/impeccable`, then install it from `/plugin` |
 | **mcp-builder** | Step-by-step guide for building your own MCP server (a way to give Claude new tools). | [anthropics/skills](https://github.com/anthropics/skills) · part of `example-skills` (see skill-creator above) |
-| **last30days** | Researches what people are actually saying about a topic over the last 30 days (Reddit, X, YouTube, Hacker News, GitHub and more). | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) · `/plugin marketplace add mvanhorn/last30days-skill` then `/plugin install last30days` |
 | **document skills** (pdf, docx, xlsx, pptx) | Let Claude read and create real Office files and PDFs. | [anthropics/skills](https://github.com/anthropics/skills) · `/plugin install document-skills@anthropic-agent-skills` |
 
 ### Specialist (only if it's your field)
@@ -138,4 +143,5 @@ The ones we lean on most:
 
 - Official docs on skills: <https://code.claude.com/docs/en/skills>
 - Browse community skills: <https://skills.sh/>
+- License: the skills in `skills/` are MIT-licensed (see [LICENSE](LICENSE)). The skills in "Skills we found useful" belong to their authors and keep their own licenses.
 - Write your own: install **skill-creator** and say "help me make a skill that…". The best skills come from something you keep explaining to Claude over and over.

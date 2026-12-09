@@ -1,0 +1,13 @@
+{
+  "name": "scout-fetch",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Playwright render-fetch wrapper for the /scout skill (Browser Service). Renders JS-heavy / bot-gated pages WebFetch can't read.",
+  "type": "module",
+  "scripts": {
+    "fetch": "node fetch.mjs"
+  },
+  "dependencies": {
+    "playwright": "*"
+  }
+}
