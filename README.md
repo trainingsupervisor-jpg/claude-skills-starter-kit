@@ -1,7 +1,7 @@
 # Claude Code Skills — Starter Kit
 
 A short, hand-picked starting point for getting more out of [Claude Code](https://code.claude.com/docs/en/overview) with **skills**.
-It has two parts: a couple of skills we wrote ourselves (the files are in this repo) and a list of other people's skills we use every day (with links to where they come from).
+It has two parts: four skills we wrote ourselves (the files are in this repo) and a list of other people's skills we use every day (with links to where they come from).
 
 ---
 
@@ -72,13 +72,12 @@ Claude Code already comes with a set of skills. Type `/` in a session to see wha
 
 ## Skills we built
 
-These are in [`skills/`](skills/). Copy them into `~/.claude/skills/` (see above). They're designed to be used together.
+These are in [`skills/`](skills/). Copy them into `~/.claude/skills/` (see above). spec-auditor and planner are designed to be used together.
 
 | Skill | What it does | When to use it |
 |---|---|---|
 | [**spec-auditor**](skills/spec-auditor/SKILL.md) | Grades a spec or design doc against 7 "is this really ready to build?" gates and returns a pass/fail scorecard plus a punch-list of exactly what's missing. It's a pure judge: it never rewrites your spec. | Before you hand a plan to Claude (or a person) to build. Catches the "obviously you'd just…" gaps that turn into rework. |
 | [**planner**](skills/planner/SKILL.md) | Turns a build-ready spec into an ordered build plan: what has to be settled first, then small tasks (≤3 files each) in dependency order, each with a concrete "done = …" check, and which tasks can run in parallel. | Right after the spec-auditor says BUILD-READY. Ask "plan the build for spec/my-feature.md". |
-
 | [**transcribe**](skills/transcribe/SKILL.md) | Paste one or more video links (YouTube, TikTok, Reels, X and ~1000 more sites) and get a full transcript plus a summary, saved as one markdown note per video. Runs **locally and free**: no API keys, no transcription websites. Even handles silent videos by reading the on-screen text. | "transcribe this" + a link. Needs **Python 3.10+**; the first run sets up its own environment and downloads a speech model once (~145 MB). |
 | [**scout**](skills/scout/SKILL.md) | Your personal tech scout. Searches GitHub Trending, Hacker News, Hugging Face and more for new repos and AI tools that match **your** interests, scores each one with a transparent trust rubric, and saves the finds as notes plus a review to-do list. It learns your taste from what you keep or pass. | `/scout` to run it (asks your interests the first time) · `/scout capture <url>` to save a link · `/scout review` to go through the finds. |
 
