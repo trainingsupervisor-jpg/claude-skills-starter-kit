@@ -34,7 +34,7 @@ A skill folder can also hold extra files (reference docs, scripts, templates). C
 For example, to install every skill from this repo for yourself:
 
 ```bash
-git clone <this-repo-url> claude-skills-starter-kit
+git clone https://github.com/trainingsupervisor-jpg/claude-skills-starter-kit.git
 cp -r claude-skills-starter-kit/skills/* ~/.claude/skills/
 ```
 
